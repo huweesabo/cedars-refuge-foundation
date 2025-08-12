@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceedars Refuge Foundation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0; padding: 0;
+            background: #fff; color: #222;
+        }
+        header {
+            background: #218838;
+            color: #fff;
+            padding: 1.5rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        header img {
+            width: 120px;
+            height: auto;
+            margin-right: 24px;
+        }
+        nav {
+            background: #ff8800;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: #fff;
+            padding: 1rem;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s, color 0.2s;
+        }
+        nav a.active, nav a:hover {
+            background: #218838;
+            color: #fff;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 1rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(34,34,34,0.05);
+        }
+        section {
+            display: none;
+            margin-bottom: 2rem;
+        }
+        section.active {
+            display: block;
+        }
+        h1, h2, h3 {
+            color: #218838;
+        }
+        h2 {
+            border-bottom: 2px solid #ff8800;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .gallery {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .gallery img {
+            width: 200px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #ff8800;
+        }
+        .about-details, .initiatives-row, .partners-row, .team-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .about-col, .initiative, .partner, .team-member {
+            flex: 1 1 220px;
+            background: #f8f9fa;
+            border-left: 5px solid #218838;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        .initiative {
+            background: #fff7e6;
+            border-left: 5px solid #ff8800;
+        }
+        .partner {
+            background: #e6fff7;
+            border-left: 5px solid #218838;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .partner img {
+            width: 60px;
+            height: auto;
+            border-radius: 6px;
+            background: #fff;
+            border: 1px solid #ff8800;
+            padding: 4px;
+        }
+        .team-member {
+            text-align: center;
+            background: #f8f9fa;
+            border-left: 5px solid #218838;
+        }
+        .team-member img {
+            width: 100px;
+            height: 100px;
+            border-radius: 60%;
+            margin-bottom: 0.5rem;
+            border: 2px solid #ff8800;
+        }
+        button[type="submit"] {
+            background: #ff8800;
+            color: #fff;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        button[type="submit"]:hover {
+            background: #218838;
+        }
+        label {
+            color: #218838;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 0.5rem;
+            margin-top: 0.25rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ff8800;
+            border-radius: 4px;
+            background: #fff;
+            color: #222;
+        }
+        footer {
+            background: #222;
+            color: #fff;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+        @media (max-width: 700px) {
+            .about-details, .initiatives-row, .partners-row, .team-row {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                flex-direction: column;
+            }
+            .container {
+                margin: 1rem;
+                padding: 0.5rem;
+            }
+            .gallery img {
+                width: 100%;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="logo.jpg" alt="Ceedars Refuge Foundation Logo">
+        <div>
+            <h1>Ceedars Refuge Foundation</h1>
+            <p>Advancing Health. Empowering Communities. Protecting Futures</p>
+        </div>
+    </header>
+    <nav>
+        <a href="#" class="active" onclick="showPage(event, 'home')">Home</a>
+        <a href="#" onclick="showPage(event, 'about')">About Us</a>
+        <a href="#" onclick="showPage(event, 'programs')">Programs & Initiatives</a>
+        <a href="#" onclick="showPage(event, 'partners')">Our Partners</a>
+        <a href="#" onclick="showPage(event, 'team')">Our Team</a>
+        <a href="#" onclick="showPage(event, 'contact')">Contact Us</a>
+    </nav>
+    <div class="container" >
+        <!-- Home -->
+        <section id="home" class="active">
+            <h2>Welcome to Ceedars Refuge Foundation</h2>
+            <p style="text-align: justify;">
+                Cedars Refuge Foundation (CRF) is a registered non-governmental, non-partisan organization founded in 2011 and incorporated with the Corporate Affairs Commission of Nigeria (CAC/IT/No. 48399). We are a purpose-driven organization working at the intersection of public health, social justice, and environmental sustainability, with a singular vision: to secure a healthier, fairer, and tobacco-free future for all.
+                <span id="dots">...</span>
+                <span id="more" style="display:none;">
+                    TAt CRF, we believe that every individual deserves to live in dignity—free from the preventable harms of tobacco use, corporate exploitation, and environmental degradation. Rooted in community empowerment and equity, our work spans five core pillars: Advocacy, Training/Capacity Building, Research & Development, Environmental Justice and Grassroot empowerment & Civic Action.
+At Cedars Refuge Foundation, we are more than advocates—we are changemakers, working with courage and compassion to amplify voices, challenge injustice, and build a Nigeria where health, rights, and environmental integrity are protected for generations to come.The foundation's strength lies in its dual focus on policy systems change and grassroots mobilization, backed by strategic partnerships and 13+ years of consistent action.
+                </span>
+                <a href="javascript:void(0);" onclick="
+                    var dots=document.getElementById('dots');
+                    var more=document.getElementById('more');
+                    if(more.style.display==='none'){more.style.display='inline';dots.style.display='none';this.innerText='Read less';}
+                    else{more.style.display='none';dots.style.display='inline';this.innerText='Read more';}
+                ">Read more</a>
+            </p>
+            <div class="gallery">
+                <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80" alt="Community">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Education">
+                <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80" alt="Healthcare">
+            </div>
+        </section>
+        <!-- About Us -->
+        <section id="about">
+            <h2>About Us</h2>
+            <div class="about-details">
+                <div class="about-col">
+                    <h3>OUR VISION</h3>
+                    <p style="text-align: justify;">
+                        To achieve a healthier, smoke-free, and sustainable society where empowered communities—through advocacy, education, and support—strengthen health systems, foster healthier environments, and champion the rights of women and girls, free from the burdens of tobacco, related corporate harms and social inequity.
+                    </p>
+                </div>
+                <div class="about-col">
+                    <h3>OUR MISSION</h3>
+                    <p style="text-align: justify;">
+                        Cedars Refuge Foundation empowers communities through advocacy, education, and partnerships to reduce tobacco-related harms, strengthen health systems, promote environmental justice, and advance the rights of women and girls for a healthier, smoke-free, and equitable future.
+                    </p>
+                </div>
+                <div class="about-col">
+                    <h3>OBJECTIVES</h3>
+                    <p style="text-align: justify;">
+                        <li>Promote and advocate for strong tobacco control policies to protect youth and vulnerable populations while supporting cessation through integrated healthcare partnerships.</li>
+                        <li>Advance environmental justice by raising awareness and mobilizing communities to address the ecological harms of tobacco, mining, oil, and gas industries.</li>
+                        <li>Inform policy and public engagement through the production and dissemination of credible media, research, and advocacy materials that expose harmful corporate practices.</li>
+                        <li>Empower communities—especially women and girls— through education, advocacy, and support to promote health equity, sustainable development, and social justice.</li>
+                    </p>
+                </div>
+                <div class="about-col">
+                    <h3>OUR CORE VALUES</h3>
+                    <p style="text-align: justify;">
+                        The Principles That Power Our Purpose
+At Cedars Refuge Foundation (CRF), our work is rooted in a deep and enduring commitment to public health, social justice, and community empowerment. Whether we are advocating for national policy change, equipping young people with tools to lead, supporting vulnerable populations, or designing impactful campaigns, our team operates with a value-driven mindset. These values are not just words — they define how we work, who we partner with, and the change we strive to create. They shape every program, every engagement, and every outcome.
+We are guided by our core values:
+                    <li>Accountability to the communities we serve</li>
+                    <li>Equity in access, voice, and opportunity</li>
+                    <li>Inclusion that amplifies all voices</li>
+                    <li>Courage to confront systems that harm</li>
+                    <li>Excellence in everything we do</li>
+
+                        
+                    </p>
+                </div>
+            </div>
+        </section>
+        <!-- Programs & Initiatives -->
+        <section id="programs">
+            <h2>PROGRAMS AND INITIATIVES</h2>
+            <div class="initiatives-row">
+                <div class="initiative">
+                    <h3>THE MOTHER EARTH INITIATIVE (MEI) </h3>
+                    <p style="text-align: justify;">is a grassroots-driven, youth-led climate action program aimed at addressing environmental degradation, climate inaction, and the lack of civic engagement in climate policy at the local and national levels. Rooted in education, community participation, and advocacy, MEI empowers students, teachers, civil society actors, and local leaders to become agents of environmental stewardship and policy reform.</p>
+                    Key interventions
+                </div>
+                <div class="initiative">
+                    <h3>TOBACCO CONTROL INITIATIVES</h3>
+                    <p>This initiative is a multi-level advocacy and mobilization platform spearheaded by Cedars Refuge Foundation (CRF), designed to build a resilient, tobacco-free society by leveraging the voices of young people, the influence of primary health care department, mothers and caregivers, and the power of policy reform. It unites three critical pillars of advocacy — youth leadership, maternal and child health, and systemic policy change — under one coordinated movement to end the tobacco epidemic in Nigeria and beyond.</p>
+                </div>
+                <div class="initiative">
+                    <h3>STUDENTS CONGRESS AGAINST TOBACCO (SCAT) </h3>
+                    <p style="text-align: justify;">is an innovative early intervention and youth empowerment platform initiated by Cedars Refuge Foundation to raise a generation of informed, vocal, and action-driven student advocates committed to fighting tobacco use and its harmful influence in schools, families, and communities.</p>
+                </div>
+                <div class="initiative">
+                    <h3>ADVANCING MATERNAL TO CHILD TOBACCO-FREE ADVOCACY INITIATIVE  </h3>
+                    <p style="text-align: justify;">INITIATIVE is a strategic public health program designed to protect pregnant and lactating mothers, unborn and newborn children from the devastating effects of tobacco exposure — both direct and indirect. Led by Cedars Refuge Foundation, this initiative addresses a critical gap in tobacco control advocacy by focusing on maternal and early-childhood vulnerability, with an emphasis on prevention, cessation, and community empowerment.</p>
+                </div>
+                <div class="initiative">
+                    <h3>CIVIC VOICES AND POLICY POWER: A COLLABORATIVE ADVOCACY INITIATIVE FOR TOBACCO CONTROL </h3>
+                    <p style="text-align: justify;">The Civic Voices and Policy Power initiative is a dynamic and inclusive platform under the Cedars Refuge Foundation that empowers young people, civil society actors, health advocates, educators, and community leaders to drive forward policy reforms in tobacco control through civic education, collective engagement, and strategic collaboration. </p>
+                </div>
+                 <div class="initiative">
+                    <h3>MEDIA, RESEARCH & PUBLICATION:</h3>
+                    <p style="text-align: justify;">The Media, Research & Publication arm of Cedars Refuge Foundation (CRF) serves as the information engine of its advocacy and public engagement efforts. It is driven by the belief that truth is power—and that evidence-based storytelling, strategic media use, and credible research are vital tools in shaping public opinion, influencing decision-makers, and dismantling harmful corporate narratives, especially those promoted by the tobacco industry.</p>
+                </div>
+                <div class="initiative">
+                    <h3>THE GRASSROOTS EMPOWERMENT AND CIVIC ACTION INITIATIVE  </h3>
+                    <p style="text-align: justify;">is a bold, people-centered program by Cedars Refuge Foundation that aims to educate, organize, and mobilize local communities—especially women, girls, and youth—to become active agents of change in their own development. Anchored in the principles of inclusion, participation, and equity, this initiative addresses deep-seated inequalities and barriers that hinder access to health, justice, and civic representation.</p>
+                </div>
+                <div class="initiative">
+                    <h3>IMPACT AND ACHIEVEMENTS</h3>
+                    <p style="text-align: justify;">Cedars Refuge Foundation (CRF), under the strategic leadership of its core team and partners, has made tangible and far-reaching contributions to tobacco control, youth advocacy, and public health promotion in Nigeria and across Africa. Through a blend of policy engagement, grassroots mobilization, media advocacy, and youth empowerment, the organization continues to advance a healthier, more informed, and tobacco-free generation.
+Below are selected highlights of our impact and achievements:
+                    <li>Policy Influence and Systems Change</li>
+                    <li>Youth Mobilization through SCAT</li>
+                    <li>Nationwide Public Awareness and Media Campaigns</li>
+                    <li>Information, Education, and Communication (IEC) Tools</li>          
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Our Partners -->
+        <section id="partners">
+            <h2>OUR PARTNERS</h2>
+            <p>Strengthening Impact Through Collaboration</p>
+            <div class="partners-row">
+                <div class="partner">
+                    <img src="fmhsw.png" alt="Microsoft">
+                    <div>
+                        <h3>The Federal Ministry of Health and Social Welfare</h3>
+                    </div>
+                </div>
+                <div class="partner">
+                    <img src="NTCA.png" alt="NGO Partner">
+                    <div>
+                        <h3>Nigeria Tobacco Control Alliance (NTCA)</h3>
+                    </div>
+                </div>
+                <div class="partner">
+                    <img src="who.png" alt="IBM">
+                    <div>
+                        <h3>World Health Organization (WHO)</h3>
+                    </div>
+                </div>
+                <div class="partner">
+                    <img src="ctk.png" alt="Microsoft">
+                    <div>
+                        <h3>Campaign for Tobacco-Free Kids (CTFK)</h3>
+                    </div>
+                </div>
+                <div class="partner">
+                    <img src="cilac.png" alt="NGO Partner">
+                    <div>
+                        <h3>Civil Society Legislative Advocacy Centre (CISLAC)</h3>
+                    </div>
+                </div>
+                <div class="partner">
+                    <img src="cappa.png" alt="IBM">
+                    <div>
+                        <h3>Centre for Accountability and Public Participation in Africa (CAAPA)</h3>
+                    </div>
+                </div>
+                <div class="partner">
+                    <img src="msh.png" alt="Microsoft">
+                    <div>
+                        <h3>Management Sciences for Health (MSH) </h3>
+                    </div>
+                </div>
+                <div class="partner">
+                    <img src="dish.png" alt="NGO Partner">
+                    <div>
+                        <h3>Development Initiative for Society Health (DISH)</h3>
+                    </div>
+                </div>
+                <div class="partner">
+                    <img src="" alt="IBM">
+                    <div>
+                        <h3>	State Ministries of Education & Health</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Our Team -->
+        <section id="team">
+            <h2>OUR TEAM</h2>
+            <p>Strengthening Impact Through Collaboration</p>
+            <div class="team-row">
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="John Doe">
+                    <h3>Dr. Adeyinka Ademola</h3>
+                    <p>Board Chairman</p>
+                    <p>Public Health Leadership, Policy Oversight</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Jane Smith">
+                    <h3>Barr. (Mrs.) Ruphina Obianuju Peter</h3>
+                    <p>Board Secretary / Compliance & Regulatory Affairs Lead</p>
+                    <p>Legal and Policy Compliance, Governance, Advocacy Law</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="Michael Lee">
+                    <h3>Pharm. Chidiebere Cornelius Okonkwo</h3>
+                    <p>Board Member</p>
+                     <p>Pharmacy Practice, Public Health Supply Chain</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="John Doe">
+                    <h3>Mrs. Elizabeth Ekpah</h3>
+                    <p>Board Member</p>
+                    <p>Women’s Rights Advocacy, Community Engagement</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Jane Smith">
+                    <h3>Peter Unekwu-Ojo Friday</h3>
+                    <p>Lead Strategist</p>
+                    <p>Tobacco Control, Policy Development, Advocacy, Campaign Design, Strategic Partnerships & Governance</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="Michael Lee">
+                    <h3>Lolo Chidinma Man-Ugwueje</h3>
+                    <p>Programme Officer</p>
+                     <p>Youth Mobilization, Civic Learning, Program Implementation</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="John Doe">
+                    <h3>Abba Linus Owoicho</h3>
+                    <p>Programme/Operations Officer</p>
+                    <p>Field Coordination, Policy Advocacy, Operational Planning</p>
+                </div>
+                <div class="team-member">
+                    <img src="huwailat.png.jpeg" alt="Jane Smith">
+                    <h3>Huwailat Abdulkareem</h3>
+                    <p>Research/Monitoring & Evaluation Officer</p>
+                    <p>Data Systems, Impact Measurement, Policy Research</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="Michael Lee">
+                    <h3>Mrs. Olianah Orie Sunday-Thompson</h3>
+                    <p>Admin/Operations Lead</p>
+                     <p>Finance, Administration, Compliance Systems</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="John Doe">
+                    <h3>John Egla</h3>
+                    <p>Technical Advisor</p>
+                    <p>Legislative Advocacy, Health Systems Strengthening</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Jane Smith">
+                    <h3>George Ugochukwu Okonkwo</h3>
+                    <p>Technical Advisor</p>
+                    <p>Data Systems, Impact Measurement, Policy Research</p>
+                </div>
+                <div class="team-member">
+                    <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="Michael Lee">
+                    <h3>Mrs. Joy Ogonna Mamedu</h3>
+                    <p>Program Associate</p>
+                     <p>Community Outreach, Documentation, Logistics Support</p>
+                </div>
+            </div>
+        </section>
+        <!-- Contact Us -->
+        <section id="contact">
+    <h2>Contact</h2>
+    <p style="text-align: justify;"> At Cedars Refuge Foundation, we believe that change begins with collective action. Whether you are a parent, policymaker, youth leader, educator, journalist, health professional, or concerned citizen — your voice, support, and collaboration matter.
+Together, we can protect communities, empower young people, and shape a healthier, tobacco-free Nigeria.
+        <h4>Ways to Get Involved:</h4>
+        <li>Advocate for stronger policies and enforcement.</li>
+        <li>Partner with us on programs, research, or campaigns.</li>
+        <li>Donate to support youth-led initiatives, community outreach, and education.</li>
+        <li>Follow and Share our work across social media to amplify our impact.</li>
+</p>
+    <div style="display: grid; flex-wrap: wrap; gap: 2rem; border-radius: 8px; padding: 1rem">
+        <div style="flex:1 1 300px; min-width:250px;">
+            <h3>Let’s Connect:</h3>
+            <p>
+                <strong>Address:</strong><br>
+                Suite C5, AMIRA Plaza, by AA RANO Fuel Station, Ibrahim Babangida Highway, Koroduma (One Man Village), Karu LGA, Nasarawa State, Nigeria.
+            </p>
+            <p>
+                <strong>Email:</strong><br>
+                cedarsrefuge@gmail.com
+            </p>
+            <p>
+                <strong>Phone:</strong><br>
+                +234 704 107 4022 | +234 705 034 4525
+            </p>
+            <h4>Social Media:</h4>
+            <li>Twitter: @cedarsrefuge</li>
+            <li>LinkedIn: Cedars Refuge Foundation</li>
+            <li>Facebook: facebook.com/cedarsrefugefoundation</li>
+            <li>Whatsapp: +234 704 107 4022 | +234 705 034 4525</li>
+        </div>
+        <form style="flex:2 1 350px; min-width:250px;">
+            <label for="name">Name:</label>
+            <input type="text" id="name" required>
+            <label for="email">Email:</label>
+            <input type="email" id="email" required>
+            <label for="message">Message:</label>
+            <textarea id="message" rows="4" required></textarea>
+            <button type="submit">Send</button>
+        </form>
+    </div>
+</section>
+    </div>
+    <footer>
+        &copy; 2025 Ceedars Refuge Foundation. All rights reserved.
+    </footer>
+    <script>
+        // Simple SPA navigation
+        function showPage(event, pageId) {
+            event.preventDefault();
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+            event.target.classList.add('active');
+            document.querySelectorAll('.container section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+        // Show home by default
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage({preventDefault:()=>{}, target:document.querySelector('nav a.active')}, 'home');
+        });
+    </script>
+</body>
+</html>
